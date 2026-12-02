@@ -229,8 +229,6 @@ document.querySelectorAll('[data-certificate]').forEach((button) => {
   });
 });
 
-// Trip photos show a large hover popup on desktop. The popup ignores pointer events,
-// so it does not steal the hover from the photo and disappears as soon as the pointer leaves.
 const tripHoverPreview = document.createElement('div');
 tripHoverPreview.className = 'trip-hover-preview';
 tripHoverPreview.setAttribute('aria-hidden', 'true');
@@ -249,7 +247,6 @@ function showTripHoverPreview(photo) {
   if (!image) return;
   photo.dataset.hoverPreview = 'true';
 
-  // Lazy-loaded photos may still be downloading on the first hover.
   if (!image.complete) {
     image.addEventListener('load', () => {
       if (photo.dataset.hoverPreview === 'true') showTripHoverPreview(photo);
@@ -270,7 +267,6 @@ function hideTripHoverPreview(photo) {
   tripHoverPreview.classList.remove('is-open');
 }
 document.querySelectorAll('.trip-photo').forEach((photo) => {
-  // The repeated gallery group is decorative for the seamless loop; it can still preview on hover.
   const image = photo.querySelector('img');
   if (!image) return;
 
@@ -285,11 +281,11 @@ document.querySelectorAll('.trip-photo').forEach((photo) => {
       if (event.pointerType === 'touch') return;
       showTripHoverPreview(photo);
     });
-    photo.addEventListener('pointerleave', hideTripHoverPreview);
+    photo.addEventListener('pointerleave', () => hideTripHoverPreview);
   }
 
   photo.addEventListener('focus', () => showTripHoverPreview(photo));
-  photo.addEventListener('blur', hideTripHoverPreview);
+  photo.addEventListener('blur', () => hideTripHoverPreview);
   photo.addEventListener('click', () => {
     const caption = photo.querySelector('figcaption')?.textContent?.trim() || image.alt || 'Educational trip photo';
     const imagePath = image.getAttribute('src');

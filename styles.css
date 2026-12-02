@@ -60,7 +60,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--sage-deep); out
   position: fixed; inset: 0; pointer-events: none; z-index: 10; opacity: .12;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
 }
-/* Crane decorations sit behind each section's content and never block clicks. */
 main > section { isolation: isolate; }
 main > section > :not(.section-decor) { position: relative; z-index: 1; }
 .section-decor { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; color: #7f9c88; }
@@ -362,8 +361,6 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.065em; font-weight:
   .trip-gallery__track { animation:none; }
 }
 
-/* The pastel project/about/trip cards stay the same color in dark mode.
-   Their dark text is intentional: pale text on pale pastel backgrounds has weak contrast. */
 body.dark-theme .custom-cursor {
   border-color: #c2d5c8;
   color: #f1eee5;
@@ -375,7 +372,6 @@ body.dark-theme .custom-cursor.is-link {
   color: #202b26;
 }
 
-/* A visible fallback label appears if a project screenshot path is incorrect. */
 .project-art--image.is-empty::after {
   content: attr(data-placeholder);
   position: absolute;
@@ -395,7 +391,6 @@ body.dark-theme .custom-cursor.is-link {
   .section-crane, .section-crane__wing, .crane-emblem { animation: none !important; }
 }
 
-/* About section accordions: compact when closed, expandable on demand. */
 .about-card {
   min-height: 0;
   padding: 0;
@@ -456,7 +451,6 @@ body.dark-theme .custom-cursor.is-link {
 .about-card__content > p:first-child { margin-top: 17px; }
 .about-card__summary:focus-visible { outline: 2px solid var(--pastel-card-ink); outline-offset: -5px; border-radius: 12px; }
 
-/* Trip photos use a separate enlarged preview popup rather than enlarging in the moving strip. */
 .trip-gallery__viewport { overflow: hidden; }
 .trip-photo { cursor: zoom-in; }
 .trip-photo:focus-visible { outline: 3px solid var(--pastel-card-ink); outline-offset: 4px; }
@@ -466,7 +460,6 @@ body.dark-theme .custom-cursor.is-link {
 }
 
 
-/* Enlarged educational-trip photo preview shown while a photo is hovered/focused. */
 .trip-hover-preview {
   position: fixed;
   inset: 0;
@@ -528,9 +521,7 @@ body.dark-theme .custom-cursor.is-link {
   .trip-hover-preview__panel { transition: none; }
 }
 
-/* Mobile layout corrections: stack project details and the trip gallery. */
 @media (max-width: 650px) {
-  /* Keep the project detail dialog inside the viewport. */
   .project-modal,
   .contact-modal {
     padding: 12px;
@@ -581,7 +572,6 @@ body.dark-theme .custom-cursor.is-link {
     object-fit: contain;
   }
 
-  /* Stack the Educational Trip text and Field Notes gallery vertically. */
   .trip-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

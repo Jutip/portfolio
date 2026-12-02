@@ -285,11 +285,11 @@ document.querySelectorAll('.trip-photo').forEach((photo) => {
       if (event.pointerType === 'touch') return;
       showTripHoverPreview(photo);
     });
-    photo.addEventListener('pointerleave', () => hideTripHoverPreview(photo));
+    photo.addEventListener('pointerleave', hideTripHoverPreview);
   }
 
   photo.addEventListener('focus', () => showTripHoverPreview(photo));
-  photo.addEventListener('blur', () => hideTripHoverPreview(photo));
+  photo.addEventListener('blur', hideTripHoverPreview);
   photo.addEventListener('click', () => {
     const caption = photo.querySelector('figcaption')?.textContent?.trim() || image.alt || 'Educational trip photo';
     const imagePath = image.getAttribute('src');

@@ -242,30 +242,67 @@ document.body.appendChild(tripHoverPreview);
 const tripHoverPreviewImage = tripHoverPreview.querySelector('.trip-hover-preview__image');
 const tripHoverPreviewCaption = tripHoverPreview.querySelector('.trip-hover-preview__caption');
 const hasHoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+let activeTripHoverPhoto = null;
+
 function showTripHoverPreview(photo) {
+  if (!photo) return;
   const image = photo.querySelector('img');
   if (!image) return;
+
+  activeTripHoverPhoto = photo;
   photo.dataset.hoverPreview = 'true';
 
+  // If a lazy-loaded image is still downloading, only show it if the pointer
+  // is still over this same photo when the image finishes loading.
   if (!image.complete) {
     image.addEventListener('load', () => {
-      if (photo.dataset.hoverPreview === 'true') showTripHoverPreview(photo);
+      if (activeTripHoverPhoto === photo && photo.dataset.hoverPreview === 'true') {
+        showTripHoverPreview(photo);
+      }
     }, { once: true });
+    image.addEventListener('error', () => hideTripHoverPreview(photo), { once: true });
     return;
   }
-  if (image.naturalWidth === 0) return;
+
+  if (image.naturalWidth === 0) {
+    hideTripHoverPreview(photo);
+    return;
+  }
 
   const caption = photo.querySelector('figcaption')?.textContent?.trim() || image.alt || 'Educational trip photo';
   tripHoverPreviewImage.src = image.currentSrc || image.src;
   tripHoverPreviewImage.alt = image.alt || caption;
   tripHoverPreviewCaption.textContent = caption;
   tripHoverPreview.classList.add('is-open');
+  tripHoverPreview.setAttribute('aria-hidden', 'false');
 }
-function hideTripHoverPreview(photo) {
+
+function hideTripHoverPreview(photo = null) {
+  if (photo && activeTripHoverPhoto && photo !== activeTripHoverPhoto) {
+    delete photo.dataset.hoverPreview;
+    return;
+  }
+
   if (photo) delete photo.dataset.hoverPreview;
-  else document.querySelectorAll('.trip-photo[data-hover-preview="true"]').forEach((item) => delete item.dataset.hoverPreview);
+  if (activeTripHoverPhoto) delete activeTripHoverPhoto.dataset.hoverPreview;
+  activeTripHoverPhoto = null;
   tripHoverPreview.classList.remove('is-open');
+  tripHoverPreview.setAttribute('aria-hidden', 'true');
 }
+
+if (hasHoverPointer) {
+  document.addEventListener('pointermove', (event) => {
+    if (!activeTripHoverPhoto || event.pointerType === 'touch') return;
+    const elementUnderPointer = document.elementFromPoint(event.clientX, event.clientY);
+    if (!elementUnderPointer || !activeTripHoverPhoto.contains(elementUnderPointer)) {
+      hideTripHoverPreview(activeTripHoverPhoto);
+    }
+  }, { passive: true });
+
+  document.documentElement.addEventListener('pointerleave', () => hideTripHoverPreview());
+  window.addEventListener('blur', () => hideTripHoverPreview());
+}
+
 document.querySelectorAll('.trip-photo').forEach((photo) => {
   const image = photo.querySelector('img');
   if (!image) return;
@@ -281,11 +318,11 @@ document.querySelectorAll('.trip-photo').forEach((photo) => {
       if (event.pointerType === 'touch') return;
       showTripHoverPreview(photo);
     });
-    photo.addEventListener('pointerleave', () => hideTripHoverPreview);
+    photo.addEventListener('pointerleave', () => hideTripHoverPreview(photo));
   }
 
   photo.addEventListener('focus', () => showTripHoverPreview(photo));
-  photo.addEventListener('blur', () => hideTripHoverPreview);
+  photo.addEventListener('blur', () => hideTripHoverPreview(photo));
   photo.addEventListener('click', () => {
     const caption = photo.querySelector('figcaption')?.textContent?.trim() || image.alt || 'Educational trip photo';
     const imagePath = image.getAttribute('src');

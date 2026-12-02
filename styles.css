@@ -14,7 +14,8 @@
   --footer-bg: #29352f;
   --footer-text: #f6f3ec;
   --footer-muted: rgba(246, 243, 236, .82);
-  --footer-accent: #e8ad96;
+  --footer-accent: #e8ad96; /* Light theme: warm peach */
+  /* Fixed pastel cards keep dark ink in both themes for readable contrast. */
   --pastel-card-ink: #29352f;
   --pastel-card-ink-muted: rgba(41, 53, 47, .78);
   --font-display: "Space Grotesk", "DM Sans", sans-serif;
@@ -572,6 +573,7 @@ body.dark-theme .custom-cursor.is-link {
     object-fit: contain;
   }
 
+  /* Stack the Educational Trip text and Field Notes gallery vertically. */
   .trip-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

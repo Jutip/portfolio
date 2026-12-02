@@ -2,7 +2,6 @@ const portraitCard = document.querySelector('#portrait-card');
 const portraitArea = document.querySelector('#portrait-area');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Holographic portrait tilt: pointer position controls both the 3D angle and the light sheen.
 if (portraitCard && window.matchMedia('(pointer: fine)').matches && !reduceMotion) {
   const resetCard = () => {
     portraitCard.classList.remove('is-active');
@@ -31,7 +30,6 @@ if (portraitCard && window.matchMedia('(pointer: fine)').matches && !reduceMotio
   portraitCard.addEventListener('pointercancel', resetCard);
 }
 
-// Theme toggle with local persistence.
 const themeToggle = document.querySelector('.theme-toggle');
 const storedTheme = localStorage.getItem('portfolio-theme');
 if (storedTheme === 'dark') document.body.classList.add('dark-theme');
@@ -46,7 +44,6 @@ themeToggle?.addEventListener('click', () => {
   updateThemeLabel();
 });
 
-// Mobile navigation.
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('.main-nav');
 menuToggle?.addEventListener('click', () => {
@@ -60,7 +57,6 @@ mainNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', 
   menuToggle?.setAttribute('aria-label', 'Open navigation');
 }));
 
-// Scroll reveal, with a graceful fallback for browsers without IntersectionObserver.
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !reduceMotion) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -76,7 +72,6 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
 
-// Keep the active nav item in sync with the visible section.
 const navLinks = [...document.querySelectorAll('.nav-link')];
 const sections = [...document.querySelectorAll('main section[id]')];
 if ('IntersectionObserver' in window) {
@@ -90,11 +85,11 @@ if ('IntersectionObserver' in window) {
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
-// Project detail windows. Replace these examples with the actual project information later.
 const projectDetails = [
-  { category: '01 / WEB DEVELOPMENT', title: 'Car Care Guide', description: 'A comprehensive guide to maintaining your vehicle. This is a beginner-friendly resource for new drivers.', role: 'UI/UX Designer', tools: 'HTML, CSS, JavaScript, Next.js, .json, sql' },
-  { category: '02 / PROGRAMMING', title: 'A Valentine Project', description: 'This is what I have in mind about a Valentine\'s Day project. Although a bit childish but i sent it to my friends and family.', role: 'Frontend Developer', tools: 'HTML, CSS, JavaScript' },
-  { category: '03 / SCHOOL PROJECT', title: 'Tara Kaon', description: 'This android application is designed to help users know what to do with specific recipes especially for Philippine cuisine and can put their favorite dishes in a list.', role: 'Android Developer', tools: 'Android Studio, Kotlin Java' },
+  { category: '01 / WEB DEVELOPMENT', title: 'Car Care Guide', description: 'A comprehensive guide to maintaining your vehicle. This is a beginner-friendly resource for new drivers.', role: 'UI/UX Designer', tools: 'HTML, CSS, JavaScript, Next.js, .json, sql', link: 'https://github.com/Akihiiro1/Car-website.git' },
+  { category: '02 / SIMPLE PROJECT', title: 'A Valentine Project', description: 'This is what I have in mind about a Valentine\'s Day project. Although a bit childish but i sent it to my friends and family.', role: 'Frontend Developer', tools: 'HTML, CSS, JavaScript', link: 'https://jutip.github.io/Valentino/' },
+  { category: '03 / BIRTHDAY CARD', title: 'Birthday Card', description: 'A small dedication for my eldest sister, with the joke of her being 30 instead of her real age.', role: 'Frontend Developer', tools: 'HTML, CSS, JavaScript', link: 'https://jutip.github.io/Birthday-card/' },
+  { category: '04 / SCHOOL PROJECT', title: 'Tara Kaon', description: 'This android application is designed to help users know what to do with specific recipes especially for Philippine cuisine and can put their favorite dishes in a list.', role: 'Android Developer', tools: 'Android Studio, Kotlin Java', link: 'https://github.com/Jutip/IPT_FINAL_PROJECT.git' },
 ];
 const modal = document.querySelector('#project-modal');
 const modalTitle = document.querySelector('#modal-title');
@@ -102,6 +97,7 @@ const modalCategory = document.querySelector('#modal-category');
 const modalDescription = document.querySelector('#modal-description');
 const modalImage = document.querySelector('#modal-image');
 const modalDetails = document.querySelectorAll('.modal-detail-grid strong');
+const modalLink = document.querySelector('#modal-link');
 let lastFocusedElement = null;
 function openProject(index) {
   const project = projectDetails[index];
@@ -110,6 +106,9 @@ function openProject(index) {
   modalTitle.textContent = project.title;
   modalCategory.textContent = project.category;
   modalDescription.textContent = project.description;
+  modalLink.href = project.link;
+  modalLink.rel = 'noopener noreferrer';
+  modalLink.textContent = project.link;
   if (modalImage) {
     const cardImage = document.querySelector(`.project-card[data-project="${index}"] .project-art--image img`);
     const imagePath = cardImage?.getAttribute('src');
@@ -138,7 +137,6 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && modal?.classList.contains('is-open')) closeProject();
 });
 
-// Contact details dialog.
 const contactTrigger = document.querySelector('#contact-trigger');
 const contactModal = document.querySelector('#contact-modal');
 let lastContactFocus = null;
@@ -163,7 +161,6 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && contactModal?.classList.contains('is-open')) closeContactModal();
 });
 
-// Lightweight custom cursor on fine pointers only; it never replaces the native click target.
 const customCursor = document.querySelector('.custom-cursor');
 if (customCursor && window.matchMedia('(pointer: fine)').matches && !reduceMotion) {
   window.addEventListener('pointermove', (event) => {
@@ -175,8 +172,6 @@ if (customCursor && window.matchMedia('(pointer: fine)').matches && !reduceMotio
   document.addEventListener('pointerleave', () => customCursor.classList.remove('is-visible'));
 }
 
-// Update image placeholders reliably, including images already cached or loaded
-// before this script attaches its event listeners.
 function watchImage(image, container) {
   if (!image || !container) return;
 
@@ -186,8 +181,6 @@ function watchImage(image, container) {
   image.addEventListener('load', markLoaded);
   image.addEventListener('error', markMissing);
 
-  // `complete` is true for both successful and failed image requests.
-  // `naturalWidth` distinguishes a successfully loaded image from a broken path.
   if (image.complete) {
     if (image.naturalWidth > 0) markLoaded();
     else markMissing();
@@ -201,15 +194,25 @@ document.querySelectorAll('.trip-photo img').forEach((image) => {
   watchImage(image, image.closest('.trip-photo'));
 });
 
-// Keep certificate thumbnails tidy and show a helpful fallback if a file is missing.
 document.querySelectorAll('.certificate-thumb img').forEach((image) => {
   watchImage(image, image.closest('.certificate-thumb'));
 });
 
-// Certificate preview: click a certificate thumbnail to view it at a larger size.
 const certificateModal = document.querySelector('#certificate-modal');
 const certificateModalImage = document.querySelector('#certificate-modal-image');
+const certificateModalTitle = document.querySelector('#certificate-modal-title');
 let lastCertificateFocus = null;
+function openCertificatePreview(imagePath, title, trigger) {
+  if (!certificateModal || !certificateModalImage || !imagePath) return;
+  lastCertificateFocus = trigger || document.activeElement;
+  if (certificateModalTitle) certificateModalTitle.textContent = title || 'Image preview';
+  certificateModalImage.src = imagePath;
+  certificateModalImage.alt = title || 'Expanded image preview';
+  certificateModal.classList.add('is-open');
+  certificateModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  certificateModal.querySelector('.certificate-modal__close')?.focus();
+}
 function closeCertificatePreview() {
   if (!certificateModal) return;
   certificateModal.classList.remove('is-open');
@@ -219,51 +222,92 @@ function closeCertificatePreview() {
 }
 document.querySelectorAll('[data-certificate]').forEach((button) => {
   button.addEventListener('click', () => {
-    if (!certificateModal || !certificateModalImage) return;
-    lastCertificateFocus = button;
     const thumbnailImage = button.querySelector('img');
     const imagePath = thumbnailImage?.getAttribute('src');
-    if (!imagePath) return;
     const title = button.dataset.certificateTitle || 'Certificate preview';
-    const titleElement = document.querySelector('#certificate-modal-title');
-    if (titleElement) titleElement.textContent = title;
-    certificateModalImage.src = imagePath;
-    certificateModalImage.alt = title;
-    certificateModal.classList.add('is-open');
-    certificateModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    certificateModal.querySelector('.certificate-modal__close')?.focus();
+    openCertificatePreview(imagePath, title, button);
   });
 });
+
+// Trip photos show a large hover popup on desktop. The popup ignores pointer events,
+// so it does not steal the hover from the photo and disappears as soon as the pointer leaves.
+const tripHoverPreview = document.createElement('div');
+tripHoverPreview.className = 'trip-hover-preview';
+tripHoverPreview.setAttribute('aria-hidden', 'true');
+tripHoverPreview.innerHTML = `
+  <div class="trip-hover-preview__panel">
+    <img class="trip-hover-preview__image" alt="" />
+    <p class="trip-hover-preview__caption"></p>
+  </div>
+`;
+document.body.appendChild(tripHoverPreview);
+const tripHoverPreviewImage = tripHoverPreview.querySelector('.trip-hover-preview__image');
+const tripHoverPreviewCaption = tripHoverPreview.querySelector('.trip-hover-preview__caption');
+const hasHoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+function showTripHoverPreview(photo) {
+  const image = photo.querySelector('img');
+  if (!image) return;
+  photo.dataset.hoverPreview = 'true';
+
+  // Lazy-loaded photos may still be downloading on the first hover.
+  if (!image.complete) {
+    image.addEventListener('load', () => {
+      if (photo.dataset.hoverPreview === 'true') showTripHoverPreview(photo);
+    }, { once: true });
+    return;
+  }
+  if (image.naturalWidth === 0) return;
+
+  const caption = photo.querySelector('figcaption')?.textContent?.trim() || image.alt || 'Educational trip photo';
+  tripHoverPreviewImage.src = image.currentSrc || image.src;
+  tripHoverPreviewImage.alt = image.alt || caption;
+  tripHoverPreviewCaption.textContent = caption;
+  tripHoverPreview.classList.add('is-open');
+}
+function hideTripHoverPreview(photo) {
+  if (photo) delete photo.dataset.hoverPreview;
+  else document.querySelectorAll('.trip-photo[data-hover-preview="true"]').forEach((item) => delete item.dataset.hoverPreview);
+  tripHoverPreview.classList.remove('is-open');
+}
+document.querySelectorAll('.trip-photo').forEach((photo) => {
+  // The repeated gallery group is decorative for the seamless loop; it can still preview on hover.
+  const image = photo.querySelector('img');
+  if (!image) return;
+
+  if (!photo.closest('[aria-hidden="true"]')) {
+    photo.tabIndex = 0;
+    photo.setAttribute('role', 'button');
+    photo.setAttribute('aria-label', `Preview ${image.alt || 'educational trip photo'}`);
+  }
+
+  if (hasHoverPointer && !reduceMotion) {
+    photo.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      showTripHoverPreview(photo);
+    });
+    photo.addEventListener('pointerleave', () => hideTripHoverPreview(photo));
+  }
+
+  photo.addEventListener('focus', () => showTripHoverPreview(photo));
+  photo.addEventListener('blur', () => hideTripHoverPreview(photo));
+  photo.addEventListener('click', () => {
+    const caption = photo.querySelector('figcaption')?.textContent?.trim() || image.alt || 'Educational trip photo';
+    const imagePath = image.getAttribute('src');
+    hideTripHoverPreview(photo);
+    openCertificatePreview(imagePath, caption, photo);
+  });
+  photo.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      photo.click();
+    }
+  });
+});
+
 certificateModal?.querySelectorAll('[data-close-certificate]').forEach((button) => button.addEventListener('click', closeCertificatePreview));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && certificateModal?.classList.contains('is-open')) closeCertificatePreview();
+  if (event.key === 'Escape') hideTripHoverPreview();
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
-
-// Interactive technology chips: highlight the selected item and show a short prompt.
-const techDescriptions = {
-  'HTML': 'Used to structure web pages and organize content.',
-  'CSS': 'Used to style layouts, colors, responsive pages, and animations.',
-  'JavaScript': 'Used to add interaction and dynamic behavior to websites.',
-  'React': 'A library for building component-based user interfaces.',
-  'Next.js': 'A React framework for building full-stack web applications.',
-  'Tailwind CSS': 'A utility-first CSS framework for styling interfaces.',
-  'Java': 'A programming language used in application development.',
-  'Node.js': 'A JavaScript runtime for server-side development.',
-  'Firebase': 'A platform offering backend services such as authentication and databases.',
-  'MySQL': 'A relational database system for storing and querying data.',
-  'Android Studio': 'The development environment for building Android applications.',
-  'GitHub': 'A platform for hosting code and collaborating with Git.',
-  'XAMPP': 'A local development environment commonly used for PHP and MySQL projects.'
-};
-const techButtons = document.querySelectorAll('.tech-chip');
-const techSelected = document.querySelector('#tech-selected');
-const techDescription = document.querySelector('#tech-description');
-techButtons.forEach((button) => button.addEventListener('click', () => {
-  techButtons.forEach((item) => item.classList.toggle('is-selected', item === button));
-  const name = button.dataset.tech;
-  if (techSelected) techSelected.textContent = name;
-  if (techDescription) techDescription.textContent = techDescriptions[name] || 'Add a short note about how you have used this technology.';
-}));

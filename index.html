@@ -14,32 +14,6 @@
 <body>
   <div class="page-grain" aria-hidden="true"></div>
 
-  <!-- Crane-bird line art. Decorative only; intentionally kept low contrast. -->
-  <svg class="crane crane--one" viewBox="0 0 180 120" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M13 73 66 48 43 15 83 43 119 13 102 52 157 68 103 68 83 104 74 66Z" />
-      <path d="M101 52c14-15 20-29 27-43-1 18-7 34-18 48" />
-      <path d="m128 9 17-5" />
-      <path d="m77 66-7 40m17-38 11 34" />
-    </g>
-  </svg>
-  <svg class="crane crane--two" viewBox="0 0 180 120" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M13 73 66 48 43 15 83 43 119 13 102 52 157 68 103 68 83 104 74 66Z" />
-      <path d="M101 52c14-15 20-29 27-43-1 18-7 34-18 48" />
-      <path d="m128 9 17-5" />
-      <path d="m77 66-7 40m17-38 11 34" />
-    </g>
-  </svg>
-  <svg class="crane crane--three" viewBox="0 0 180 120" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M13 73 66 48 43 15 83 43 119 13 102 52 157 68 103 68 83 104 74 66Z" />
-      <path d="M101 52c14-15 20-29 27-43-1 18-7 34-18 48" />
-      <path d="m128 9 17-5" />
-      <path d="m77 66-7 40m17-38 11 34" />
-    </g>
-  </svg>
-
   <header class="site-header">
     <a class="wordmark" href="#home" aria-label="Joseph Anadon, home">Joseph<span>.</span>Anadon</a>
     <nav class="main-nav" aria-label="Main navigation">
@@ -61,6 +35,23 @@
 
   <main>
     <section class="hero section-shell" id="home" aria-labelledby="hero-title">
+      <div class="section-decor section-decor--hero" aria-hidden="true">
+      <svg class="section-crane" viewBox="0 0 180 120" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="section-crane__body" d="M13 73 66 48 74 66 83 104 103 68 157 68 102 52 66 48 13 73Z" />
+          <path class="section-crane__wing" d="M66 48 43 15 83 43 119 13 102 52" />
+          <path d="M102 52c14-15 20-29 27-43l17-5" />
+          <path d="m77 66-7 40m17-38 11 34" />
+          <path d="m128 9 17-5" />
+        </g>
+      </svg>
+      <svg class="crane-emblem" viewBox="0 0 100 100" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square">
+          <path d="M50 5V34 M50 66V95 M5 50H34 M66 50H95 M17 17 38 38 M62 62 83 83 M83 17 62 38 M38 62 17 83" />
+        </g>
+        <circle cx="50" cy="50" r="3.5" fill="currentColor" />
+      </svg>
+    </div>
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE INTRODUCTION</p>
         <h1 id="hero-title">Student.<br />Creator.<br /><span>Curious by nature.</span></h1>
@@ -93,6 +84,23 @@
     </section>
 
     <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="section-decor section-decor--about" aria-hidden="true">
+      <svg class="section-crane" viewBox="0 0 180 120" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="section-crane__body" d="M13 73 66 48 74 66 83 104 103 68 157 68 102 52 66 48 13 73Z" />
+          <path class="section-crane__wing" d="M66 48 43 15 83 43 119 13 102 52" />
+          <path d="M102 52c14-15 20-29 27-43l17-5" />
+          <path d="m77 66-7 40m17-38 11 34" />
+          <path d="m128 9 17-5" />
+        </g>
+      </svg>
+      <svg class="crane-emblem" viewBox="0 0 100 100" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square">
+          <path d="M50 5V34 M50 66V95 M5 50H34 M66 50H95 M17 17 38 38 M62 62 83 83 M83 17 62 38 M38 62 17 83" />
+        </g>
+        <circle cx="50" cy="50" r="3.5" fill="currentColor" />
+      </svg>
+    </div>
       <div class="section-shell">
         <div class="section-heading reveal">
           <div><p class="eyebrow">01 / A BIT ABOUT ME</p><h2 id="about-title">The person<br /><span>behind the projects.</span></h2></div>
@@ -103,46 +111,115 @@
           <span class="about-stamp">ALWAYS<br />LEARNING </span>
         </div>
         <div class="about-grid">
-          <article class="about-card about-card--education reveal"><span class="about-card__icon">✳</span><p class="eyebrow">01 / EDUCATION</p><h3>Educational background</h3><p><strong>Sta. Ana Elementary School</strong></p><p>2012 - 2018</p><p><strong>Holy Cross Agdao</strong></p><p>2018 - 2024</p><p><strong>Holy Cross of Davao College</strong></p><p>2024 - Present</p></article>
-          <article class="about-card about-card--certificates reveal reveal--delay">
-            <span class="about-card__icon">✧</span>
-            <p class="eyebrow">02 / CERTIFICATES</p>
-            <h3>Things I've earned.</h3>
-            <div class="certificate-list">
-              <button class="certificate-thumb" type="button" data-certificate="assets/Watt.jpg" data-certificate-title="Educational Trip in Davao">
-                <img src="assets/Watt.jpg" alt="Educational Trip in Davao certificate" loading="lazy" />
-                <span class="certificate-thumb__fallback">Certificate image not found — check assets/Watt.jpg</span>
-                <span class="certificate-thumb__action">View certificate <b aria-hidden="true">↗</b></span>
-              </button>
-              <p class="about-hint">Educational Trip in Davao.</p>
-              <button class="certificate-thumb" type="button" data-certificate="assets/Networking_Basics_certificate.jpg" data-certificate-title="Networking Basics Workshop">
-                <img src="assets/Networking_Basics_certificate.jpg" alt="Networking Basics Workshop certificate" loading="lazy" />
-                <span class="certificate-thumb__fallback">Certificate image not found — check assets/Networking_Basics_certificate.jpg</span>
-                <span class="certificate-thumb__action">View certificate <b aria-hidden="true">↗</b></span>
-              </button>
-              <p class="about-hint">Networking Basics Workshop.</p>
+          <details class="about-card about-card--education reveal">
+            <summary class="about-card__summary">
+              <span class="about-card__icon" aria-hidden="true">✳</span>
+              <span class="about-card__heading"><span class="eyebrow">01 / EDUCATION</span><span class="about-card__title">Educational background</span></span>
+              <span class="about-card__toggle" aria-hidden="true">＋</span>
+            </summary>
+            <div class="about-card__content">
+              <p><strong>Sta. Ana Elementary School</strong></p><p>2012 - 2018</p>
+              <p><strong>Holy Cross Agdao</strong></p><p>2018 - 2024</p>
+              <p><strong>Holy Cross of Davao College</strong></p><p>2024 - Present</p>
             </div>
-          </article>
-          <article class="about-card about-card--strengths reveal"><span class="about-card__icon">↗</span><p class="eyebrow">03 / STRENGTHS</p><h3>What I bring.</h3><div class="about-tags"><span>Problem-solving</span><span>Adaptability</span><span>Teamwork</span><span>Willingness to learn</span></div></article>
-          <article class="about-card about-card--interests reveal reveal--delay"><span class="about-card__icon">♡</span><p class="eyebrow">04 / INTERESTS</p><h3>Beyond the screen.</h3><p>I enjoy being challenged and exploring new ideas. In my free time, I do crocheting and read manhwa. If I had to describe myself in one sentence, it would be: "I am a curious and dedicated individual who loves to learn and create." </p></article>
+          </details>
+
+          <details class="about-card about-card--certificates reveal reveal--delay">
+            <summary class="about-card__summary">
+              <span class="about-card__icon" aria-hidden="true">✧</span>
+              <span class="about-card__heading"><span class="eyebrow">02 / CERTIFICATES</span><span class="about-card__title">Things I've earned.</span></span>
+              <span class="about-card__toggle" aria-hidden="true">＋</span>
+            </summary>
+            <div class="about-card__content">
+              <div class="certificate-list">
+                <button class="certificate-thumb" type="button" data-certificate="assets/Watt.jpg" data-certificate-title="Educational Trip in Davao">
+                  <img src="assets/Watt.jpg" alt="Educational Trip in Davao certificate" loading="lazy" />
+                  <span class="certificate-thumb__fallback">Certificate image not found — check assets/Watt.jpg</span>
+                  <span class="certificate-thumb__action">View certificate <b aria-hidden="true">↗</b></span>
+                </button>
+                <p class="about-hint">Educational Trip in Davao.</p>
+                <button class="certificate-thumb" type="button" data-certificate="assets/Networking_Basics_certificate.jpg" data-certificate-title="Networking Basics Workshop">
+                  <img src="assets/Networking_Basics_certificate.jpg" alt="Networking Basics Workshop certificate" loading="lazy" />
+                  <span class="certificate-thumb__fallback">Certificate image not found — check assets/Networking_Basics_certificate.jpg</span>
+                  <span class="certificate-thumb__action">View certificate <b aria-hidden="true">↗</b></span>
+                </button>
+                <p class="about-hint">Networking Basics Workshop.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="about-card about-card--strengths reveal">
+            <summary class="about-card__summary">
+              <span class="about-card__icon" aria-hidden="true">↗</span>
+              <span class="about-card__heading"><span class="eyebrow">03 / STRENGTHS</span><span class="about-card__title">What I bring.</span></span>
+              <span class="about-card__toggle" aria-hidden="true">＋</span>
+            </summary>
+            <div class="about-card__content">
+              <div class="about-tags"><span>Problem-solving</span><span>Adaptability</span><span>Teamwork</span><span>Willingness to learn</span></div>
+            </div>
+          </details>
+
+          <details class="about-card about-card--interests reveal reveal--delay">
+            <summary class="about-card__summary">
+              <span class="about-card__icon" aria-hidden="true">♡</span>
+              <span class="about-card__heading"><span class="eyebrow">04 / INTERESTS</span><span class="about-card__title">Beyond the screen.</span></span>
+              <span class="about-card__toggle" aria-hidden="true">＋</span>
+            </summary>
+            <div class="about-card__content">
+              <p>I enjoy being challenged and exploring new ideas. In my free time, I do crocheting and read manhwa. If I had to describe myself in one sentence, it would be: "I am a curious and dedicated individual who loves to learn and create."</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="tech-section" id="tech-stack" aria-labelledby="tech-title">
+      <div class="section-decor section-decor--tech" aria-hidden="true">
+      <svg class="section-crane" viewBox="0 0 180 120" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="section-crane__body" d="M13 73 66 48 74 66 83 104 103 68 157 68 102 52 66 48 13 73Z" />
+          <path class="section-crane__wing" d="M66 48 43 15 83 43 119 13 102 52" />
+          <path d="M102 52c14-15 20-29 27-43l17-5" />
+          <path d="m77 66-7 40m17-38 11 34" />
+          <path d="m128 9 17-5" />
+        </g>
+      </svg>
+      <svg class="crane-emblem" viewBox="0 0 100 100" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square">
+          <path d="M50 5V34 M50 66V95 M5 50H34 M66 50H95 M17 17 38 38 M62 62 83 83 M83 17 62 38 M38 62 17 83" />
+        </g>
+        <circle cx="50" cy="50" r="3.5" fill="currentColor" />
+      </svg>
+    </div>
       <div class="section-shell">
         <div class="section-heading reveal"><div><p class="eyebrow">02 / MY TOOLBOX</p><h2 id="tech-title">Technologies<br /><span>I've explored.</span></h2></div></div>
         <div class="tech-groups">
-          <article class="tech-group reveal"><p class="tech-group__label">FRONTEND & WEB</p><div class="tech-list"><button class="tech-chip" type="button" data-tech="HTML">HTML</button><button class="tech-chip" type="button" data-tech="CSS">CSS</button><button class="tech-chip" type="button" data-tech="JavaScript">JavaScript</button><button class="tech-chip" type="button" data-tech="React">React</button><button class="tech-chip" type="button" data-tech="Next.js">Next.js</button><button class="tech-chip" type="button" data-tech="Tailwind CSS">Tailwind CSS</button></div></article>
-          <article class="tech-group reveal reveal--delay"><p class="tech-group__label">PROGRAMMING & RUNTIME</p><div class="tech-list"><button class="tech-chip" type="button" data-tech="Java">Java</button><button class="tech-chip" type="button" data-tech="Node.js">Node.js</button></div></article>
-          <article class="tech-group reveal"><p class="tech-group__label">DATABASE & BACKEND</p><div class="tech-list"><button class="tech-chip" type="button" data-tech="Firebase">Firebase</button><button class="tech-chip" type="button" data-tech="MySQL">MySQL</button></div></article>
-          <article class="tech-group reveal reveal--delay"><p class="tech-group__label">TOOLS & ENVIRONMENTS</p><div class="tech-list"><button class="tech-chip" type="button" data-tech="Android Studio">Android Studio</button><button class="tech-chip" type="button" data-tech="GitHub">GitHub</button><button class="tech-chip" type="button" data-tech="XAMPP">XAMPP</button></div></article>
+          <article class="tech-group reveal"><p class="tech-group__label">FRONTEND & WEB</p><div class="tech-list"><span class="tech-chip">HTML</span><span class="tech-chip">CSS</span><span class="tech-chip">JavaScript</span><span class="tech-chip">React</span><span class="tech-chip">Next.js</span><span class="tech-chip">Tailwind CSS</span></div></article>
+          <article class="tech-group reveal reveal--delay"><p class="tech-group__label">PROGRAMMING & RUNTIME</p><div class="tech-list"><span class="tech-chip">Java</span><span class="tech-chip">Node.js</span></div></article>
+          <article class="tech-group reveal"><p class="tech-group__label">DATABASE & BACKEND</p><div class="tech-list"><span class="tech-chip">Firebase</span><span class="tech-chip">MySQL</span></div></article>
+          <article class="tech-group reveal reveal--delay"><p class="tech-group__label">TOOLS & ENVIRONMENTS</p><div class="tech-list"><span class="tech-chip">Android Studio</span><span class="tech-chip">GitHub</span><span class="tech-chip">XAMPP</span></div></article>
         </div>
-        <div class="tech-note" aria-live="polite"><span class="tech-note__spark">✳</span><p><strong id="tech-selected">Explore my toolbox</strong><span id="tech-description">Select a technology to highlight it.</span></p></div>
       </div>
     </section>
 
     <section class="projects-section section-shell" id="projects">
+      <div class="section-decor section-decor--projects" aria-hidden="true">
+      <svg class="section-crane" viewBox="0 0 180 120" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="section-crane__body" d="M13 73 66 48 74 66 83 104 103 68 157 68 102 52 66 48 13 73Z" />
+          <path class="section-crane__wing" d="M66 48 43 15 83 43 119 13 102 52" />
+          <path d="M102 52c14-15 20-29 27-43l17-5" />
+          <path d="m77 66-7 40m17-38 11 34" />
+          <path d="m128 9 17-5" />
+        </g>
+      </svg>
+      <svg class="crane-emblem" viewBox="0 0 100 100" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square">
+          <path d="M50 5V34 M50 66V95 M5 50H34 M66 50H95 M17 17 38 38 M62 62 83 83 M83 17 62 38 M38 62 17 83" />
+        </g>
+        <circle cx="50" cy="50" r="3.5" fill="currentColor" />
+      </svg>
+    </div>
       <div class="section-heading reveal">
         <div>
           <p class="eyebrow">03 / SELECTED WORK</p>
@@ -151,12 +228,10 @@
         <p class="section-heading__side">A small collection of school projects, experiments, and things I've learned by making.</p>
       </div>
       <div class="project-grid">
-        <!-- PROJECT IMAGE GUIDE: replace the src path with your screenshot in assets/projects/. -->
         <button class="project-card project-card--sage reveal" data-project="0" type="button">
           <span class="project-number">01 / WEB</span>
           <span class="project-art project-art--image is-empty" data-placeholder="ADD PROJECT IMAGE 01">
             <img src="assets/ccg.png" alt="Screenshot of Project One" loading="lazy" />
-            <span class="project-image-placeholder">ADD PROJECT IMAGE 01</span>
           </span>
           <span class="project-card__bottom"><span><strong>Project One</strong><small>Project on ADV 101</small></span><span class="project-arrow">↗</span></span>
         </button>
@@ -164,24 +239,45 @@
           <span class="project-number">02 / CODE</span>
           <span class="project-art project-art--image is-empty" data-placeholder="ADD PROJECT IMAGE 02">
             <img src="assets/valentine.png" alt="Screenshot of Project Two" loading="lazy" />
-            <span class="project-image-placeholder">ADD PROJECT IMAGE 02</span>
           </span>
           <span class="project-card__bottom"><span><strong>Project Two</strong><small>A Valentine's Day project</small></span><span class="project-arrow">↗</span></span>
         </button>
         <button class="project-card project-card--peach reveal reveal--delay-two" data-project="2" type="button">
-          <span class="project-number">03 / SCHOOL</span>
+          <span class="project-number">03 / CODE</span>
           <span class="project-art project-art--image is-empty" data-placeholder="ADD PROJECT IMAGE 03">
-            <img src="assets/TARA KAON.png" alt="Screenshot of Project Three" loading="lazy" />
-            <span class="project-image-placeholder">ADD PROJECT IMAGE 03</span>
+            <img src="assets/Birthday.png" alt="Screenshot of Project Three" loading="lazy" />
           </span>
           <span class="project-card__bottom"><span><strong>Project Three</strong><small>Android Application</small></span><span class="project-arrow">↗</span></span>
         </button>
+        <button class="project-card project-card--terracotta reveal reveal--delay-two" data-project="3" type="button">
+          <span class="project-number">04 / SCHOOL</span>
+          <span class="project-art project-art--image is-empty" data-placeholder="ADD PROJECT IMAGE 04">
+            <img src="assets/TARA KAON.png" alt="Screenshot of Project Four" loading="lazy" />
+          </span>
+          <span class="project-card__bottom"><span><strong>Project Four</strong><small>Android Application</small></span><span class="project-arrow">↗</span></span>
+        </button>
       </div>
-      <p class="projects-footnote">These are starter cards — replace them with your real school projects.</p>
     </section>
 
 
     <section class="trip-section" id="educational-trip" aria-labelledby="trip-title">
+      <div class="section-decor section-decor--trip" aria-hidden="true">
+      <svg class="section-crane" viewBox="0 0 180 120" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="section-crane__body" d="M13 73 66 48 74 66 83 104 103 68 157 68 102 52 66 48 13 73Z" />
+          <path class="section-crane__wing" d="M66 48 43 15 83 43 119 13 102 52" />
+          <path d="M102 52c14-15 20-29 27-43l17-5" />
+          <path d="m77 66-7 40m17-38 11 34" />
+          <path d="m128 9 17-5" />
+        </g>
+      </svg>
+      <svg class="crane-emblem" viewBox="0 0 100 100" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square">
+          <path d="M50 5V34 M50 66V95 M5 50H34 M66 50H95 M17 17 38 38 M62 62 83 83 M83 17 62 38 M38 62 17 83" />
+        </g>
+        <circle cx="50" cy="50" r="3.5" fill="currentColor" />
+      </svg>
+    </div>
       <div class="section-shell trip-inner reveal">
         <div class="trip-copy">
           <p class="eyebrow">04 / LEARNING BEYOND THE CLASSROOM</p>
@@ -191,7 +287,6 @@
             <div><span>DESTINATION</span><strong>Davao</strong></div>
             <div><span>DATE</span><strong>November 25, 2026</strong></div>
           </div>
-          <a class="button button--dark" href="#trip-notes">Explore trip notes <span aria-hidden="true">↓</span></a>
         </div>
         <div class="trip-gallery-panel" id="trip-notes">
           <div class="trip-gallery__heading"><span>FIELD NOTES / 01</span><span aria-hidden="true">✳</span></div>
@@ -204,7 +299,7 @@
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 03"><img src="assets/Jairosoft.jpg" alt="Educational trip photo 3" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 03</span><figcaption>First Company</figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 04"><img src="assets/JairosoftAll.jpg" alt="Educational trip photo 4" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 04</span><figcaption>All Attended Educ Trip</figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 05"><img src="assets/jairosoftMeet.jpg" alt="Educational trip photo 5" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 05</span><figcaption>Speaker Moment</figcaption></figure>
-                <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 06"><img src="assets/bleh.jpg" alt="Educational trip photo 6" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 06</span><figcaption>Wacky Picture</Picture></figcaption></figure>
+                <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 06"><img src="assets/bleh.jpg" alt="Educational trip photo 6" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 06</span><figcaption>Wacky Picture</figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 07"><img src="assets/smayl.jpg" alt="Educational trip photo 7" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 07</span><figcaption>Smile :></figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 08"><img src="assets/instax.jpg" alt="Educational trip photo 8" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 08</span><figcaption>Buffet101</figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 09"><img src="assets/lanang.jpg" alt="Educational trip photo 9" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 09</span><figcaption>Friends</figcaption></figure>
@@ -218,7 +313,7 @@
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 03"><img src="assets/Jairosoft.jpg" alt="Educational trip photo 3" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 03</span><figcaption>First Company</figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 04"><img src="assets/JairosoftAll.jpg" alt="Educational trip photo 4" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 04</span><figcaption>All Attended Educ Trip</figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 05"><img src="assets/jairosoftMeet.jpg" alt="Educational trip photo 5" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 05</span><figcaption>Speaker Moment</figcaption></figure>
-                <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 06"><img src="assets/bleh.jpg" alt="Educational trip photo 6" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 06</span><figcaption>Wacky Picture</Picture></figcaption></figure>
+                <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 06"><img src="assets/bleh.jpg" alt="Educational trip photo 6" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 06</span><figcaption>Wacky Picture</figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 07"><img src="assets/smayl.jpg" alt="Educational trip photo 7" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 07</span><figcaption>Smile :></figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 08"><img src="assets/instax.jpg" alt="Educational trip photo 8" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 08</span><figcaption>Buffet101</figcaption></figure>
                 <figure class="trip-photo is-empty" data-placeholder="TRIP PHOTO 09"><img src="assets/lanang.jpg" alt="Educational trip photo 9" loading="lazy" /><span class="trip-photo__fallback">TRIP PHOTO 09</span><figcaption>Friends</figcaption></figure>
@@ -234,6 +329,23 @@
     </section>
 
     <section class="contact-section" id="contact">
+      <div class="section-decor section-decor--contact" aria-hidden="true">
+      <svg class="section-crane" viewBox="0 0 180 120" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="section-crane__body" d="M13 73 66 48 74 66 83 104 103 68 157 68 102 52 66 48 13 73Z" />
+          <path class="section-crane__wing" d="M66 48 43 15 83 43 119 13 102 52" />
+          <path d="M102 52c14-15 20-29 27-43l17-5" />
+          <path d="m77 66-7 40m17-38 11 34" />
+          <path d="m128 9 17-5" />
+        </g>
+      </svg>
+      <svg class="crane-emblem" viewBox="0 0 100 100" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square">
+          <path d="M50 5V34 M50 66V95 M5 50H34 M66 50H95 M17 17 38 38 M62 62 83 83 M83 17 62 38 M38 62 17 83" />
+        </g>
+        <circle cx="50" cy="50" r="3.5" fill="currentColor" />
+      </svg>
+    </div>
       <div class="section-shell contact-inner reveal">
         <p class="eyebrow">05 / SAY HELLO</p>
         <h2>Have an idea?<br /><span>Let's connect.</span></h2>
@@ -254,6 +366,7 @@
       <div class="modal-detail-grid">
         <div><span>WHAT I DID</span><strong>Add your role</strong></div>
         <div><span>TOOLS</span><strong>Add technologies</strong></div>
+        <div><span>LINK</span><strong><a id="modal-link" href="#" target="_blank">Add a link</a></strong></div>
       </div>
 
     </div>
